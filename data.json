@@ -779,9 +779,20 @@
       "editing": false,
       "logs": [],
       "pinned": false
+    },
+    {
+      "id": 34,
+      "name": "LOC - SPA 新增收納功能",
+      "arrived": "2026-11-03",
+      "task": "想要在放機器的格子增加放毛巾的空間\n找時間過去現場看一下",
+      "date": "2026-11-30",
+      "priority": "mid",
+      "done": false,
+      "editing": false,
+      "logs": []
     }
   ],
-  "nextId": 34,
+  "nextId": 35,
   "budget": {
     "FY26-27": {
       "sources": [
