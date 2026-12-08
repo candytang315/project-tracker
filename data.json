@@ -317,7 +317,7 @@
       "task": "新增AOS桌\n放在原本手霜塔位置(手霜塔可丟)\n預計周慶後安裝\n",
       "date": "2026-11-15",
       "priority": "mid",
-      "done": false,
+      "done": true,
       "editing": false,
       "logs": [
         {
@@ -337,7 +337,8 @@
           "note": "AOS桌道具已發包\n南西想要在周慶結束後換上新做的桌子\n大概是在10/27或10/28",
           "editing": false
         }
-      ]
+      ],
+      "pinned": false
     },
     {
       "id": 23,
@@ -788,7 +789,7 @@
       "date": "2026-11-30",
       "priority": "mid",
       "done": true,
-      "editing": true,
+      "editing": false,
       "logs": [],
       "pinned": false
     }
