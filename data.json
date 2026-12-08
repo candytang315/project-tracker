@@ -747,7 +747,7 @@
       "task": "已更換新電視盒但電視一樣無法播放\n派員檢查是否線材壞損",
       "date": "",
       "priority": "high",
-      "done": false,
+      "done": true,
       "editing": false,
       "logs": [
         {
@@ -755,7 +755,8 @@
           "note": "杰易回報安排下周去看現場",
           "editing": false
         }
-      ]
+      ],
+      "pinned": false
     },
     {
       "id": 29,
