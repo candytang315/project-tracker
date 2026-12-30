@@ -12,7 +12,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; b
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #f5f5f3; border-bottom: 1px solid #e5e5e3; padding: 0.9rem 1.5rem 0.5rem; }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 1rem 1.5rem 1.5rem; padding-top: calc(var(--hdr-h) + 1rem); }
 .layout { display: grid; grid-template-columns: 220px minmax(0,1fr) 280px; gap: 1.5rem; align-items: start; }
-.nav-col { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 0.75rem; position: sticky; top: calc(var(--hdr-h) + 1rem); max-height: calc(100vh - var(--hdr-h) - 2rem); overflow-y: auto; }
+.nav-col { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 0.75rem; position: static; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.nav-wrap { position: sticky; top: calc(var(--hdr-h) + 1rem); max-height: calc(100vh - var(--hdr-h) - 2rem); display: flex; flex-direction: column; }
 .nav-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 6px; color: #666; font-size: 14px; cursor: pointer; margin-bottom: 4px; white-space: normal; word-break: break-word; }
 .nav-item:hover { background: #f5f5f3; }
 .nav-item.active { background: #E6F1FB; color: #185FA5; font-weight: 500; }
@@ -233,6 +234,8 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
 
   /* 右側月曆隱藏（手機螢幕太窄） */
   .right-col { display: none; }
+  .nav-wrap { position: static; max-height: none; }
+  .nav-wrap > .sec-title { display: none; }
 
   /* 卡片 header 改為上下排列 */
   .card-header { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -294,6 +297,45 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
 .history-old-panel.open { display: block; }
 .history-old-panel .rem-row,
 .history-old-panel .log-row { background: #f7f7f5; }
+
+/* ===== FY 年度頁籤 / 標題列 ===== */
+.ttl { display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+.ttl-l { display:flex; flex-direction:column; gap:2px; width:max-content; }
+.ttl-l .page-title { margin-bottom:0; line-height:1.2; }
+.wk { display:flex; justify-content:space-between; gap:8px; white-space:nowrap; }
+.fy-tabs { display:flex; gap:3px; background:#e9e9e6; padding:2px; border-radius:9px; margin-bottom:-4px; }
+.fy-tabs button { border:0; background:none; padding:3px 12px; border-radius:7px; font-size:13px; font-weight:600; color:#666; cursor:pointer; font-family:inherit; }
+.fy-tabs button.active { background:#fff; color:#185FA5; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+.carry-bn { background:#E6F1FB; border:1px solid #378ADD; border-radius:12px; padding:12px 14px; margin-bottom:12px; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-size:14px; color:#185FA5; }
+@media (max-width:640px){ .wk { font-size:12px; } .ttl { gap:10px; } }
+
+/* ===== 雜項待辦 ===== */
+.ib-hint { font-size:13px; color:#888; margin-bottom:12px; }
+.ib-card { background:#fff; border:1px solid #e5e5e3; border-radius:12px; overflow:hidden; margin-bottom:12px; }
+.ib-add { padding:12px; display:grid; grid-template-columns:1fr auto auto auto; gap:8px; }
+.ib-add input, .ib-add select, .ib-row.edit input, .ib-row.edit select { font-size:14px; padding:7px 10px; border:1px solid #ddd; border-radius:6px; background:#fafafa; min-width:0; font-family:inherit; color:#1a1a1a; }
+.ib-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.ib-chip { font-size:13px; padding:4px 12px; border-radius:20px; border:1px solid #e5e5e3; background:#fff; color:#666; cursor:pointer; font-family:inherit; }
+.ib-chip.on { background:#E6F1FB; color:#185FA5; border-color:#378ADD; font-weight:600; }
+.ib-row { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid #e5e5e3; }
+.ib-row:last-child { border-bottom:0; }
+.ib-row input[type=checkbox] { width:17px; height:17px; accent-color:#378ADD; flex-shrink:0; cursor:pointer; }
+.ib-row.hi { box-shadow:inset 3px 0 0 #A32D2D; }
+.ib-tx { flex:1; min-width:0; font-size:14px; word-break:break-word; }
+.ib-due { font-size:13px; color:#185FA5; font-weight:600; min-width:38px; text-align:right; }
+.ib-due.late { color:#A32D2D; }
+.ib-late { font-size:11px; color:#A32D2D; background:#FCEBEB; padding:1px 6px; border-radius:4px; margin-left:6px; }
+.ib-ic { background:none; border:0; color:#888; font-size:16px; cursor:pointer; padding:0 5px; border-radius:4px; }
+.ib-ic:hover { color:#185FA5; background:#E6F1FB; }
+.ib-ic.del:hover { color:#A32D2D; background:#FCEBEB; }
+.ib-row.edit { display:grid; grid-template-columns:1fr auto auto auto auto; gap:8px; background:#E6F1FB; }
+.ib-row.edit input, .ib-row.edit select { border-color:#378ADD; background:#fff; }
+.ib-empty { padding:18px 14px; font-size:14px; color:#888; }
+.ib-tog { display:flex; align-items:center; gap:6px; width:100%; padding:9px 14px; background:none; border:0; border-bottom:1px dashed #e5e5e3; font-size:12px; color:#378ADD; cursor:pointer; text-align:left; font-family:inherit; }
+.ib-tog:hover { background:#E6F1FB; }
+.ib-old { background:#fafaf8; }
+.ib-old .ib-tx { color:#888; text-decoration:line-through; }
+@media (max-width:620px){ .ib-add { grid-template-columns:1fr 1fr; } #ib-nt { grid-column:1/-1; } .ib-row.edit { grid-template-columns:1fr 1fr; } #ib-et { grid-column:1/-1; } }
 </style>
 </head>
 <body>
@@ -309,10 +351,16 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
 
 <div class="site-header">
   <div style="max-width:1280px; margin:0 auto;">
-    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-      <div>
-        <h1 class="page-title" style="font-family:'Pacifico',cursive; font-size:28px; font-weight:400; letter-spacing:1px;">Calendar</h1>
-        <p class="week-label" id="week-range"></p>
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <div class="ttl">
+        <div class="ttl-l">
+          <h1 class="page-title" style="font-family:'Pacifico',cursive; font-size:28px; font-weight:400; letter-spacing:1px;">Calendar</h1>
+          <p class="week-label wk"><span id="wk-year"></span><span id="wk-range"></span></p>
+        </div>
+        <div class="fy-tabs" role="tablist" aria-label="會計年度">
+          <button type="button" role="tab" data-fy="FY26-27" onclick="setFY('FY26-27')">FY26-27</button>
+          <button type="button" role="tab" data-fy="FY27-28" onclick="setFY('FY27-28')">FY27-28</button>
+        </div>
       </div>
       <div class="sync-bar-inline">
         <span class="status-dot" id="status-dot"></span>
@@ -328,6 +376,8 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
 <div class="wrap">
 <div class="layout">
 
+<div class="nav-wrap">
+<div class="sec-title">分類</div>
 <div class="nav-col">
   <div class="nav-item active" data-tab="tab-project" id="nav-item-project" onclick="switchTab('tab-project')">
     📁 進行中的專案
@@ -350,6 +400,11 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
   </div>
   <div class="nav-sub-wrap" id="nav-sub-done"></div>
 
+  <div class="nav-item" data-tab="tab-inbox" id="nav-item-inbox" onclick="switchTab('tab-inbox')">
+    📥 雜項待辦
+    <span class="nav-count" id="nav-count-inbox">0</span>
+  </div>
+
   <div style="border-top:1px solid #e5e5e3;margin:8px 0;"></div>
 
   <div class="nav-item" data-tab="tab-budget" id="nav-item-budget" onclick="switchTab('tab-budget')">
@@ -357,9 +412,11 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
     <span class="nav-chevron" onclick="event.stopPropagation();toggleNavGroup('budget')">›</span>
   </div>
   <div class="nav-sub-wrap" id="nav-sub-budget">
-    <div class="nav-sub-item" style="font-weight:500;" onclick="switchBudgetFY('FY26-27')">FY26-27</div>
-    <div class="nav-sub-item" onclick="switchBudgetFY('FY27-28')">FY27-28</div>
+    <div class="nav-sub-item" data-fy="FY26-27" onclick="switchBudgetFY('FY26-27')">FY26-27</div>
+    <div class="nav-sub-item" data-fy="FY27-28" onclick="switchBudgetFY('FY27-28')">FY27-28</div>
   </div>
+</div>
+
 </div>
 
 <div class="left-col">
@@ -373,6 +430,8 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
       <button class="btn-sm" onclick="hideHistoryModal()" style="width:100%;">取消</button>
     </div>
   </div>
+
+  <div id="carry-banner"></div>
 
   <div class="tab-section active" id="tab-project">
     <div class="sec-title">進行中的專案</div>
@@ -426,6 +485,19 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
     </div>
   </div>
 
+  <div class="tab-section" id="tab-inbox">
+    <div class="sec-title" id="ib-title">📥 雜項待辦</div>
+    <p class="ib-hint">不屬於任何專案的臨時工作，先記在這裡。依重要性排序，🔴 高代表馬上要做；有日期的會出現在右側日曆。</p>
+    <div class="ib-card"><div class="ib-add">
+      <input id="ib-nt" type="text" placeholder="輸入雜項內容，按 Enter 新增" aria-label="雜項內容" onkeydown="if(event.key==='Enter')ibAdd()">
+      <input id="ib-nd" type="date" aria-label="日期（選填）">
+      <select id="ib-np" aria-label="重要性"><option value="high">🔴 高・馬上做</option><option value="mid" selected>🟡 中</option><option value="low">🟢 低</option></select>
+      <button class="btn-sm" onclick="ibAdd()">新增</button>
+    </div></div>
+    <div class="ib-chips" id="ib-chips" role="group" aria-label="重要性篩選"></div>
+    <div class="ib-card" id="ib-list"></div>
+  </div>
+
   <div class="tab-section" id="tab-budget">
     <div id="budget-content"></div>
   </div>
@@ -445,6 +517,7 @@ select, input[type="text"], input[type="date"] { font-size: 14px; padding: 5px 9
 </div>
 
 <div class="right-col">
+  <div class="sec-title">日期</div>
   <div class="cal-card">
     <div class="cal-header">
       <button onclick="calPrevMonth()">‹</button>
@@ -497,6 +570,12 @@ let nextId=1;
 let fileSha=null;
 let saveTimer=null;
 let budget={};
+let inbox=[];
+const FYS=['FY26-27','FY27-28'];
+const DEFAULT_FY='FY26-27';
+let currentFY=DEFAULT_FY;
+const inFY=p=>(p.fy||DEFAULT_FY)===currentFY;
+const escHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function getToken(){ return localStorage.getItem('gh_token')||''; }
 
@@ -524,8 +603,9 @@ function getWeekRange(){
   const mon=new Date(now); mon.setDate(now.getDate()-(day===0?6:day-1));
   const fri=new Date(mon); fri.setDate(mon.getDate()+4);
   const fmt=d=>`${d.getMonth()+1}/${d.getDate()}`;
-  const wn=Math.ceil((((now-new Date(now.getFullYear(),0,1))/86400000)+new Date(now.getFullYear(),0,1).getDay()+1)/7);
-  document.getElementById('week-range').textContent=`${now.getFullYear()} 第${wn}週｜${fmt(mon)} – ${fmt(fri)}`;
+  document.getElementById('wk-year').textContent=`${mon.getFullYear()}年`;
+  document.getElementById('wk-range').textContent=`${fmt(mon)} – ${fmt(fri)}`;
+  syncHdrHeight();
 }
 
 function badgeHtml(p){
@@ -740,10 +820,11 @@ function sortActive(list){
 
 function render(){
   const tag=t=>p=>({...p,_type:t});
-  const pa=sortActive(projects.filter(p=>!p.done)).map(tag('project'));
-  const pd=projects.filter(p=>p.done).map(tag('project'));
-  const ra=sortActive(repairs.filter(p=>!p.done)).map(tag('repair'));
-  const rd=repairs.filter(p=>p.done).map(tag('repair'));
+  const P=projects.filter(inFY), R=repairs.filter(inFY);
+  const pa=sortActive(P.filter(p=>!p.done)).map(tag('project'));
+  const pd=P.filter(p=>p.done).map(tag('project'));
+  const ra=sortActive(R.filter(p=>!p.done)).map(tag('repair'));
+  const rd=R.filter(p=>p.done).map(tag('repair'));
 
   document.getElementById('active-list').innerHTML=pa.length?pa.map(cardHtml).join(''):'<div style="font-size:14px;color:#bbb;">目前沒有進行中的專案</div>';
   document.getElementById('repair-active-list').innerHTML=ra.length?ra.map(cardHtml).join(''):'<div style="font-size:14px;color:#bbb;">目前沒有進行中的工程</div>';
@@ -759,6 +840,9 @@ function render(){
   renderSubNav('nav-sub-project', pa);
   renderSubNav('nav-sub-repair', ra);
   renderSubNav('nav-sub-done', doneAll);
+
+  renderInbox();
+  renderCarryBanner();
 }
 
 function priorityDotColor(p){
@@ -777,6 +861,8 @@ function renderSubNav(containerId, items){
 
 function jumpToCard(type,id){
   const tabMap={project:'tab-project',repair:'tab-repair'};
+  const target0=getList(type).find(p=>p.id===id);
+  if(target0 && !inFY(target0)) setFY(target0.fy||DEFAULT_FY);
   const card=document.getElementById(`card-${type}-${id}`);
   if(!card) return;
 
@@ -870,6 +956,10 @@ function renderCalendar(){
     });
   });
 
+  inbox.filter(i=>!i.done&&i.d).forEach(i=>{
+    (eventsByDate[i.d]=eventsByDate[i.d]||[]).push({type:'inbox',color:priorityColor(i.p)});
+  });
+
   const firstDay=new Date(calViewYear,calViewMonth,1);
   const startWeekday=firstDay.getDay();
   const daysInMonth=new Date(calViewYear,calViewMonth+1,0).getDate();
@@ -948,6 +1038,12 @@ function renderDayList(){
         dayItems.push({name:p.name,sub:r.note,color:'#534AB7'});
       }
     });
+  });
+
+  inbox.forEach(i=>{
+    if(!i.done&&i.d===t){
+      dayItems.push({name:escHtml(i.t),sub:`雜項待辦 · ${IB_LABEL[i.p]||''}重要性`,color:priorityColor(i.p)});
+    }
   });
 
   if(!dayItems.length){
@@ -1084,7 +1180,7 @@ function addItem(type){
     if(!name)return;
     const repairBrandPrefix = selectedBrand['repair'] ? selectedBrand['repair'] + ' - ' : '';
     const finalRepairName = repairBrandPrefix + name;
-    repairs.push({id:nextId++,name:finalRepairName,arrived:document.getElementById('ra').value,task:document.getElementById('rt').value,date:document.getElementById('rd').value,priority:document.getElementById('rp').value,done:false,editing:false,logs:[]});
+    repairs.push({id:nextId++,name:finalRepairName,arrived:document.getElementById('ra').value,task:document.getElementById('rt').value,date:document.getElementById('rd').value,priority:document.getElementById('rp').value,done:false,editing:false,logs:[],fy:currentFY});
     ['rn','ra','rt','rd'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('rp').value='mid';
     selectBrand('repair','');
@@ -1093,7 +1189,7 @@ function addItem(type){
     if(!name)return;
     const brandPrefix = selectedBrand['project'] ? selectedBrand['project'] + ' - ' : '';
     const finalName = brandPrefix + name;
-    projects.push({id:nextId++,name:finalName,arrived:document.getElementById('aa').value,task:document.getElementById('at').value,date:document.getElementById('ad').value,priority:document.getElementById('ap').value,done:false,editing:false,logs:[]});
+    projects.push({id:nextId++,name:finalName,arrived:document.getElementById('aa').value,task:document.getElementById('at').value,date:document.getElementById('ad').value,priority:document.getElementById('ap').value,done:false,editing:false,logs:[],fy:currentFY});
     ['an','aa','at','ad'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('ap').value='mid';
     selectBrand('project','');
@@ -1101,18 +1197,172 @@ function addItem(type){
   rerender();
 }
 
+// ===== 年度（FY）切換、遷移、結轉 =====
+function updateFYTabs(){
+  document.querySelectorAll('.fy-tabs button').forEach(b=>{
+    const on=b.dataset.fy===currentFY;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-selected',on);
+  });
+  document.querySelectorAll('#nav-sub-budget .nav-sub-item').forEach(el=>{
+    const on=el.dataset.fy===currentFY;
+    el.style.fontWeight=on?'600':'400';
+    el.style.color=on?'#378ADD':'#666';
+  });
+}
+
+function setFY(fy){
+  if(!FYS.includes(fy)) return;
+  currentFY=fy; currentBudgetFY=fy;
+  ibTag='all'; ibEdit=null; ibOpenDone=false;
+  try{ localStorage.setItem('cur_fy',fy); }catch(e){}
+  updateFYTabs();
+  render();
+  renderCalendar();
+  if(document.getElementById('tab-budget').classList.contains('active')) renderBudget();
+}
+
+// 讀進資料後呼叫：補年度欄位、確保兩個年度的預算結構都在；schema<2 時做一次性整理
+function migrateData(content){
+  const sv=(content&&content.schema)||1;
+  [projects,repairs,inbox].forEach(list=>list.forEach(x=>{ if(!x.fy) x.fy=DEFAULT_FY; }));
+  inbox.forEach(i=>{ if(!['high','mid','low'].includes(i.p)) i.p='mid'; });
+  FYS.forEach(f=>{
+    if(!budget[f]) budget[f]={sources:[],items:[]};
+    budget[f].sources=budget[f].sources||[];
+    budget[f].items=budget[f].items||[];
+  });
+  if(sv<2){
+    const b=budget[DEFAULT_FY];
+    // 清掉誤點「新增」留下的空白項目
+    b.items=b.items.filter(it=>!(it.name==='新工程項目'&&!it.estimate&&!it.actual&&!it.source&&!it.note&&!(it.linkedProjects||[]).length));
+    // 雜項購置 32萬 = 道具預算 24萬（已有）+ 電視設備採購 8萬
+    if(!b.sources.some(s=>s.id==='tv'||s.name==='電視設備採購')){
+      b.sources.push({id:'tv',name:'電視設備採購',budget:80000,spent:0,note:'與道具預算合計雜項購置 32萬'});
+    }
+  }
+}
+
+function carryFrom(){ const k=FYS.indexOf(currentFY); return k>0?FYS[k-1]:null; }
+function carryCounts(from){
+  const f=x=>(x.fy||DEFAULT_FY)===from&&!x.done;
+  return {p:projects.filter(f).length, r:repairs.filter(f).length, i:inbox.filter(f).length};
+}
+function renderCarryBanner(){
+  const el=document.getElementById('carry-banner'); if(!el) return;
+  const from=carryFrom();
+  if(!from){ el.innerHTML=''; return; }
+  const c=carryCounts(from), n=c.p+c.r+c.i;
+  el.innerHTML=n?`<div class="carry-bn"><span>${from} 還有 <b>${n}</b> 筆未完成項目（專案 ${c.p}、維修 ${c.r}、雜項 ${c.i}），可以結轉到 ${currentFY}，進度紀錄與待辦會一併帶過去</span><button class="btn-sm" onclick="carryOver()">結轉未完成項目</button></div>`:'';
+}
+function carryOver(){
+  const from=carryFrom(); if(!from) return;
+  const c=carryCounts(from), n=c.p+c.r+c.i; if(!n) return;
+  if(!confirm(`把 ${from} 的 ${n} 筆未完成項目移到 ${currentFY}？\n已完成的項目會留在 ${from}。`)) return;
+  [...projects,...repairs,...inbox].forEach(x=>{ if((x.fy||DEFAULT_FY)===from&&!x.done) x.fy=currentFY; });
+  rerender();
+}
+
+// ===== 雜項待辦 =====
+const IB_LABEL={high:'高',mid:'中',low:'低'};
+let ibTag='all', ibEdit=null, ibOpenDone=false;
+
+function ibSorted(list){
+  return [...list].sort((a,b)=>
+    (PRIORITY_ORDER[a.p]??1)-(PRIORITY_ORDER[b.p]??1)
+    || (a.d?0:1)-(b.d?0:1)
+    || (a.d||'').localeCompare(b.d||'')
+    || a.id-b.id);
+}
+function ibRowHtml(i){
+  if(ibEdit===i.id){
+    const opt=(v,l)=>`<option value="${v}"${i.p===v?' selected':''}>${l}</option>`;
+    return `<div class="ib-row edit" onkeydown="ibKey(event,${i.id})">
+      <input id="ib-et" type="text" value="${escHtml(i.t)}" aria-label="編輯內容">
+      <input id="ib-ed" type="date" value="${i.d||''}" aria-label="日期">
+      <select id="ib-ep" aria-label="重要性">${opt('high','🔴 高・馬上做')}${opt('mid','🟡 中')}${opt('low','🟢 低')}</select>
+      <button class="btn-sm" onclick="ibSave(${i.id})">儲存</button>
+      <button class="btn-sm" onclick="ibCancel()">取消</button>
+    </div>`;
+  }
+  const late=!i.done&&i.d&&i.d<todayStr();
+  return `<div class="ib-row${!i.done&&i.p==='high'?' hi':''}">
+    <input type="checkbox" ${i.done?'checked':''} onchange="ibToggle(${i.id})" aria-label="完成">
+    <div class="ib-tx">${escHtml(i.t)}${late?'<span class="ib-late">逾期</span>':''}</div>
+    ${badgeHtml({priority:i.p})}
+    <span class="ib-due${late?' late':''}">${fmtDate(i.d)}</span>
+    <button class="ib-ic" onclick="ibEditStart(${i.id})" title="編輯" aria-label="編輯">✎</button>
+    <button class="ib-ic del" onclick="ibDelete(${i.id})" title="刪除" aria-label="刪除">×</button>
+  </div>`;
+}
+function renderInbox(){
+  const listEl=document.getElementById('ib-list'); if(!listEl) return;
+  const mine=inbox.filter(inFY);
+  const open=mine.filter(i=>!i.done);
+  document.getElementById('nav-count-inbox').textContent=open.length;
+  document.getElementById('ib-title').textContent=`📥 雜項待辦・${currentFY}`;
+  document.getElementById('ib-chips').innerHTML=['all','high','mid','low'].map(t=>{
+    const n=t==='all'?open.length:open.filter(i=>i.p===t).length;
+    const lab=t==='all'?'全部':({high:'🔴 高',mid:'🟡 中',low:'🟢 低'})[t];
+    return `<button type="button" class="ib-chip${ibTag===t?' on':''}" onclick="ibFilter('${t}')">${lab} ${n}</button>`;
+  }).join('');
+  const rows=ibSorted(open.filter(i=>ibTag==='all'||i.p===ibTag));
+  const done=mine.filter(i=>i.done&&(ibTag==='all'||i.p===ibTag)).sort((a,b)=>(b.dd||'').localeCompare(a.dd||''));
+  let h=rows.length?rows.map(ibRowHtml).join(''):'<div class="ib-empty">目前沒有未完成的雜項</div>';
+  if(done.length){
+    h+=`<button type="button" class="ib-tog" onclick="ibToggleDone()" aria-expanded="${ibOpenDone}"><span>${ibOpenDone?'▼':'▲'}</span> 查看已完成（${done.length} 筆）</button>`;
+    if(ibOpenDone) h+=`<div class="ib-old">${done.map(ibRowHtml).join('')}</div>`;
+  }
+  listEl.innerHTML=h;
+  if(ibEdit!=null){ const el=document.getElementById('ib-et'); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } }
+}
+function ibAdd(){
+  const inp=document.getElementById('ib-nt'), t=inp.value.trim();
+  if(!t){ inp.focus(); return; }
+  inbox.push({id:nextId++, t, p:document.getElementById('ib-np').value, d:document.getElementById('ib-nd').value, done:false, dd:'', fy:currentFY});
+  inp.value=''; document.getElementById('ib-nd').value='';
+  rerender();
+  inp.focus();
+}
+function ibToggle(id){
+  const it=inbox.find(i=>i.id===id); if(!it) return;
+  it.done=!it.done; it.dd=it.done?todayStr():'';
+  rerender();
+}
+function ibEditStart(id){
+  const it=inbox.find(i=>i.id===id); if(!it) return;
+  ibEdit=id; if(it.done) ibOpenDone=true;
+  renderInbox();
+}
+function ibSave(id){
+  const it=inbox.find(i=>i.id===id); if(!it) return;
+  const t=document.getElementById('ib-et').value.trim();
+  if(!t){ document.getElementById('ib-et').focus(); return; }
+  it.t=t; it.d=document.getElementById('ib-ed').value; it.p=document.getElementById('ib-ep').value;
+  ibEdit=null;
+  rerender();
+}
+function ibCancel(){ ibEdit=null; renderInbox(); }
+function ibKey(e,id){
+  if(e.key==='Escape') ibCancel();
+  else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){ e.preventDefault(); ibSave(id); }
+}
+function ibDelete(id){
+  const it=inbox.find(i=>i.id===id); if(!it) return;
+  if(!confirm('刪除這筆雜項？\n「'+it.t+'」')) return;
+  inbox=inbox.filter(i=>i.id!==id);
+  if(ibEdit===id) ibEdit=null;
+  rerender();
+}
+function ibFilter(t){ ibTag=t; renderInbox(); }
+function ibToggleDone(){ ibOpenDone=!ibOpenDone; renderInbox(); }
+
 // ===== 預算功能 =====
 let currentBudgetFY = 'FY26-27';
 
 function switchBudgetFY(fy){
-  currentBudgetFY = fy;
+  setFY(fy);
   switchTab('tab-budget');
-  renderBudget();
-  // 更新子項目 active 狀態
-  document.querySelectorAll('#nav-sub-budget .nav-sub-item').forEach(el=>{
-    el.style.fontWeight = el.textContent.trim()===fy ? '600' : '400';
-    el.style.color = el.textContent.trim()===fy ? '#378ADD' : '#666';
-  });
 }
 
 function renderBudget(){
@@ -1352,6 +1602,8 @@ function toggleHistory(panelId, btn){
 }
 
 function jumpToBudgetCard(type, id, tabId){
+  const it0=getList(type).find(p=>p.id===id);
+  if(it0 && !inFY(it0)) setFY(it0.fy||DEFAULT_FY);
   switchTab(tabId);
   setTimeout(()=>{
     const target = document.getElementById(`card-${type}-${id}`);
@@ -1365,36 +1617,46 @@ function jumpToBudgetCard(type, id, tabId){
 
 function exportReport(){
   const now=new Date();
-  let text=`📋 工作週報｜${now.getFullYear()} ${now.getMonth()+1}/${now.getDate()}\n\n`;
-  const active=projects.filter(p=>!p.done);
-  const done=projects.filter(p=>p.done);
+  let text=`📋 工作週報｜${now.getFullYear()} ${now.getMonth()+1}/${now.getDate()}｜${currentFY}\n\n`;
+  const P=projects.filter(inFY), R=repairs.filter(inFY);
+  const active=P.filter(p=>!p.done);
+  const done=P.filter(p=>p.done);
+  const line=p=>{
+    let s=`- ${p.name}${p.arrived?'（指派 '+fmtDate(p.arrived)+'）':''}｜${p.task}${p.date?'（預計完成 '+fmtDate(p.date)+'）':''}\n`;
+    (p.reminders||[]).forEach(r=>s+=`  待辦 ${fmtDate(r.date)||'　'}　${r.note}\n`);
+    (p.logs||[]).slice(-3).forEach(l=>s+=`  ${fmtDate(l.date)||'　'}　${l.note}\n`);
+    return s;
+  };
   if(active.length){
     text+=`【進行中的專案】\n`;
-    active.forEach(p=>{
-      text+=`- ${p.name}${p.arrived?'（指派 '+fmtDate(p.arrived)+'）':''}｜${p.task}${p.date?'（預計完成 '+fmtDate(p.date)+'）':''}\n`;
-      (p.reminders||[]).forEach(r=>text+=`  待辦 ${fmtDate(r.date)||'　'}　${r.note}\n`);
-      p.logs.slice(-3).forEach(l=>text+=`  ${fmtDate(l.date)||'　'}　${l.note}\n`);
-    });
+    active.forEach(p=>text+=line(p));
   }
   if(done.length){
     text+=`\n【專案已完成】\n`;
     done.forEach(p=>text+=`- ${p.name}｜${p.task}\n`);
   }
-  const ra=repairs.filter(p=>!p.done);
-  const rd=repairs.filter(p=>p.done);
+  const ra=R.filter(p=>!p.done);
+  const rd=R.filter(p=>p.done);
   if(ra.length){
     text+=`\n【維修及零星工程 - 進行中】\n`;
-    ra.forEach(p=>{
-      text+=`- ${p.name}${p.arrived?'（指派 '+fmtDate(p.arrived)+'）':''}｜${p.task}${p.date?'（預計完成 '+fmtDate(p.date)+'）':''}\n`;
-      (p.reminders||[]).forEach(r=>text+=`  待辦 ${fmtDate(r.date)||'　'}　${r.note}\n`);
-      p.logs.slice(-3).forEach(l=>text+=`  ${fmtDate(l.date)||'　'}　${l.note}\n`);
-    });
+    ra.forEach(p=>text+=line(p));
   }
   if(rd.length){
     text+=`\n【維修及零星工程 - 已完成】\n`;
     rd.forEach(p=>text+=`- ${p.name}｜${p.task}\n`);
   }
-  text+=`\n請幫我整理上述專案與維修工程，標注優先順序並列出下週需要推進的行動項目。`;
+  const ibO=ibSorted(inbox.filter(i=>inFY(i)&&!i.done));
+  const ibD=inbox.filter(i=>inFY(i)&&i.done);
+  const ibLine=i=>`- [${IB_LABEL[i.p]||'中'}] ${i.t}${i.d?'（'+fmtDate(i.d)+'）':''}\n`;
+  if(ibO.length){
+    text+=`\n【雜項待辦】\n`;
+    ibO.forEach(i=>text+=ibLine(i));
+  }
+  if(ibD.length){
+    text+=`\n【雜項已完成】\n`;
+    ibD.forEach(i=>text+=ibLine(i));
+  }
+  text+=`\n請幫我整理上述專案、維修工程與雜項待辦，標注優先順序並列出下週需要推進的行動項目。`;
   const box=document.getElementById('export-box');
   box.textContent=text;
   box.style.display='block';
@@ -1423,7 +1685,9 @@ async function loadFromGitHub(){
         {id:3,name:"台北辦公室",arrived:"",task:"會議室修改",date:"",priority:"low",done:false,editing:false,logs:[]},
       ];
       repairs=[];
+      inbox=[];
       nextId=10;
+      migrateData({schema:2});
       render();
       renderCalendar();
       await saveToGitHub();
@@ -1437,10 +1701,14 @@ async function loadFromGitHub(){
     repairs=(content.repairs||[]).map(p=>({...p,editing:false}));
     nextId=content.nextId||1;
     budget=content.budget||{};
+    inbox=content.inbox||[];
+    migrateData(content);
     render();
     renderCalendar();
     renderBudget();
+    updateFYTabs();
     setStatus('ok','已同步');
+    if((content.schema||1)<2) scheduleSave();
   }catch(e){
     console.error(e);
     setStatus('err','讀取失敗：'+e.message);
@@ -1452,7 +1720,7 @@ async function saveToGitHub(){
   if(!token) return;
   setStatus('busy','儲存中…');
   try{
-    const payload={projects,repairs,nextId,budget};
+    const payload={projects,repairs,inbox,nextId,budget,schema:2};
     const jsonStr=JSON.stringify(payload, null, 2);
     const b64=btoa(unescape(encodeURIComponent(jsonStr)));
     const body={
@@ -1532,6 +1800,8 @@ async function restoreVersion(commitSha){
     repairs=(content.repairs||[]).map(p=>({...p,editing:false}));
     nextId=content.nextId||1;
     budget=content.budget||{};
+    inbox=content.inbox||[];
+    migrateData(content);
     render();
     renderCalendar();
     renderBudget();
@@ -1552,6 +1822,11 @@ syncHdrHeight();
 window.addEventListener('resize', syncHdrHeight);
 
 // ===== Init =====
+try{
+  const savedFY=localStorage.getItem('cur_fy');
+  if(FYS.includes(savedFY)){ currentFY=savedFY; currentBudgetFY=savedFY; }
+}catch(e){}
+updateFYTabs();
 getWeekRange();
 if(!getToken()){
   showTokenModal();
